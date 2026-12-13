@@ -118,7 +118,7 @@ export default function ColourControl({inputName, theme, themeGroup, themeKey, o
             items-center
             ">
                 <span className="mb-[-1px]">{hexColour.toUpperCase()}</span>
-                <span className=" mt-[-1px] text-[9px] tracking-tight sm:text-xs sm:tracking-normal">{currentColourValue}</span>
+                <span className=" mt-[-1px] text-[9px] tracking-tight sm:text-xs sm:tracking-normal">{theme.uiType === "tailwind" ? currentColourValue : currentColourValue.replace("-",".")}</span>
             </div>
             
         </div>
