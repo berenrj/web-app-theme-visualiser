@@ -2,10 +2,10 @@ import { useState } from 'react'
 import Banner from './components/sections/Banner';
 import ControlsContainer from './components/sections/ControlsContainer';
 import Visualiser from './components/sections/Visualiser';
-
-import getHexFromTailwindColour from './utils/getHexFromTailwindColour'
+import colourMap from './utils/colourMap';
 
 const defaultTheme = {
+  uiType: "tailwind",
   bg: {
     primary: "gray-800", // Main Background
     secondary: "gray-700", // Banner Background
@@ -22,6 +22,32 @@ const defaultTheme = {
 export default function App() {
   const [theme, setTheme] = useState(defaultTheme);
 
+  // Handles updating state of overall UI palette (tailwind/chakra),
+  // and resets colour selection to gray if not present in the toggled palette
+  function handleUiTypeChange(uiType) {
+    setTheme(prevTheme => {
+      const convertColours = (group) => {
+        return Object.fromEntries(
+          Object.entries(group).map(([key, value]) => {
+            const [colour, shade] = value.split("-");
+
+            const validColour = colourMap[uiType][colour] ? colour : "gray"
+
+            return [key, `${validColour}-${shade}`];
+          })
+        );
+      }
+
+      return {
+        ...prevTheme,
+        uiType,
+        bg: convertColours(prevTheme.bg),
+        text: convertColours(prevTheme.text)
+      };
+    });
+  }
+
+  // Handles updating state of colours
   function handleThemeChange(themeGroup, themeKey, colourValue) {
     setTheme(prevTheme => ({
       ...prevTheme,
@@ -46,7 +72,11 @@ export default function App() {
     overflow-hidden
     ">
 
-      <ControlsContainer theme={theme} onChange={handleThemeChange} />
+      <ControlsContainer 
+        theme={theme} 
+        onChange={handleThemeChange} 
+        onUiTypeChange={handleUiTypeChange}
+      />
 
       <Visualiser theme={theme} />
 

@@ -1,14 +1,7 @@
-import getHexFromTailwindColour from "../../utils/getHexFromTailwindColour";
+import colourMap from "../../utils/colourMap";
+import getHexFromColourName from "../../utils/getHexFromColour";
 
-const tailwindColourNames = [
-    "Red", "Orange", "Amber", "Yellow", 
-    "Lime", "Green", "Emerald", "Teal",
-    "Cyan", "Sky", "Blue", "Indigo",
-    "Violet", "Purple", "Fuchsia", "Pink", "Rose",
-    "Slate", "Gray", "Zinc", "Neutral", "Stone"
-];
-
-const tailwindColourShades = [950, 900, 800, 700, 600, 500, 400, 300, 200, 100, 50];
+const colourShades = [950, 900, 800, 700, 600, 500, 400, 300, 200, 100, 50];
 
 const isLightBackground = (hex) => {
     if (hex.length == 7) {
@@ -27,15 +20,16 @@ const isLightBackground = (hex) => {
 }
 
 export default function ColourControl({inputName, theme, themeGroup, themeKey, onChange}) {
+  const colourNames = Object.keys(colourMap[theme.uiType]);
     
   const currentColourValue = theme[themeGroup][themeKey];
   const [currentColour, currentShade] = currentColourValue.split("-");
 
-  const shadeIndex = tailwindColourShades.indexOf(Number(currentShade));
+  const shadeIndex = colourShades.indexOf(Number(currentShade));
 
-  const hexColour = getHexFromTailwindColour(currentColour, Number(currentShade));
+  const hexColour = getHexFromColourName(theme.uiType, currentColour, Number(currentShade));
 
-  const inputId = `${themeGroup}-${themeKey}`;
+  const inputId = `${theme.uiType}-${themeGroup}-${themeKey}`;
 
   return (
     <div className="shadow-[inset_0_0_0_1px_black] rounded-md
@@ -73,12 +67,12 @@ export default function ColourControl({inputName, theme, themeGroup, themeKey, o
         onChange={e => {
             onChange(themeGroup, themeKey, `${e.target.value}-${currentShade}`)
         }}>
-            {tailwindColourNames.map(colourName => (
+            {colourNames.map(colourName => (
                 <option 
                 key={colourName} 
-                value={colourName.toLowerCase()}
+                value={colourName}
                 >
-                    {colourName}
+                    {colourName.charAt(0).toUpperCase() + colourName.slice(1)}
                 </option>
             ))}
         </select>
@@ -96,7 +90,7 @@ export default function ColourControl({inputName, theme, themeGroup, themeKey, o
         step="1" 
         value={shadeIndex}
         onChange={e => {
-            const newShade = tailwindColourShades[Number(e.target.value)];
+            const newShade = colourShades[Number(e.target.value)];
             onChange(themeGroup, themeKey, `${currentColour}-${newShade}`)
         }}
         />
@@ -123,7 +117,7 @@ export default function ColourControl({inputName, theme, themeGroup, themeKey, o
             content-center
             items-center
             ">
-                <span className="mb-[-1px]">{hexColour}</span>
+                <span className="mb-[-1px]">{hexColour.toUpperCase()}</span>
                 <span className=" mt-[-1px] text-[9px] tracking-tight sm:text-xs sm:tracking-normal">{currentColourValue}</span>
             </div>
             

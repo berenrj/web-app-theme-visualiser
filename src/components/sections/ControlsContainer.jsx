@@ -1,9 +1,10 @@
 import ColourControl from "../common/ColourControl"
+import UiTypeToggle from "../common/UiTypeToggle";
 import checkBox from "../../icons/check-box.svg"
 import { useEffect, useState } from "react";
 import createThemeData from "../../utils/createThemeData"
 
-export default function ControlsContainer({theme, onChange}) {
+export default function ControlsContainer({theme, onChange, onUiTypeChange}) {
 
   const [copied, setCopied] = useState(false);
 
@@ -19,7 +20,7 @@ export default function ControlsContainer({theme, onChange}) {
 
   useEffect(() => {
     setCopied(false);
-  },[theme]);
+  }, [theme]);
 
   return (
     <div className="
@@ -38,9 +39,19 @@ export default function ControlsContainer({theme, onChange}) {
     bg-stone-300
     ">
 
-      <h1 className="text-lg sm:text-xl">
-        Theme Controls
-      </h1>
+      <div className="
+      w-full
+      flex flex-row
+      justify-content justify-between
+      ">
+
+        <h1 className="text-lg sm:text-xl">
+          Theme Controls
+        </h1>
+
+        <UiTypeToggle uiType={theme.uiType} onChange={onUiTypeChange} />
+
+      </div>
       <div className="
       flex flex-col
       pt-0 md:pt-1 lg:pt-5

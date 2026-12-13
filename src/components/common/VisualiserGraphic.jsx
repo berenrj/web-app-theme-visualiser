@@ -1,4 +1,4 @@
-import getHexFromTailwindColour from "../../utils/getHexFromTailwindColour"
+import getHexFromColourName from "../../utils/getHexFromColour"
 
 
 export default function VisualiserGraphic({theme}) {
@@ -6,15 +6,15 @@ export default function VisualiserGraphic({theme}) {
   // Parse tailwind colour class and store equivalent hex string
 
   // Background Colours
-  const primaryBg = getHexFromTailwindColour(...theme.bg.primary.split("-"));
-  const secondaryBg = getHexFromTailwindColour(...theme.bg.secondary.split("-"));
-  const tertiaryBg = getHexFromTailwindColour(...theme.bg.tertiary.split("-"));
-  const quaternaryBg = getHexFromTailwindColour(...theme.bg.quaternary.split("-"));
+  const primaryBg = getHexFromColourName(theme.uiType, ...theme.bg.primary.split("-"));
+  const secondaryBg = getHexFromColourName(theme.uiType, ...theme.bg.secondary.split("-"));
+  const tertiaryBg = getHexFromColourName(theme.uiType, ...theme.bg.tertiary.split("-"));
+  const quaternaryBg = getHexFromColourName(theme.uiType, ...theme.bg.quaternary.split("-"));
 
   // Text Colours
-  const headingTextCol = getHexFromTailwindColour(...theme.text.heading.split("-"));
-  const contentTextCol = getHexFromTailwindColour(...theme.text.content.split("-"));
-  const linkTextCol = getHexFromTailwindColour(...theme.text.link.split("-"));
+  const headingTextCol = getHexFromColourName(theme.uiType, ...theme.text.heading.split("-"));
+  const contentTextCol = getHexFromColourName(theme.uiType, ...theme.text.content.split("-"));
+  const linkTextCol = getHexFromColourName(theme.uiType, ...theme.text.link.split("-"));
 
   return (
     <div className="

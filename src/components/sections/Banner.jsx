@@ -1,5 +1,6 @@
 import paintBrushLogo from '../../icons/paint-brush-logo.png'
 import tailwindLogo from '../../icons/tailwind-css-logo-orange.svg'
+import chakraUiLogo from '../../icons/chakra-ui-logo-orange.svg'
 
 export default function Banner() {
   return (
@@ -36,29 +37,54 @@ export default function Banner() {
           Web App Theme Visualiser
         </h1>
 
-        <p className="
+        <div className="
         absolute
-        right-11
-        text-xs md:text-sm
-        font-semibold
-        text-orange-300 
-        invisible sm:visible
-        ">
-          <i>Tailwind CSS</i>
-        </p>
-
-        <a className="
-        absolute
-        w-8 h-8
+        flex flex-row
+        align-items items-center
+        justify-content justify-evenly
         right-1
-        bg-orange-300 rounded-[10%]
-        cursor-pointer
-        " 
-        href="https://tailwindcss.com/"
-        target="_blank"
-        >
-          <img src={tailwindLogo} alt="Tailwind Logo"/>        
-        </a>
+        text-xs lg:text-sm
+        font-semibold
+        text-orange-300
+        gap-1 lg:gap-2
+        ">
+
+          <p className="
+          hidden md:block 
+          ">
+            <i>Tailwind CSS</i>
+          </p>
+
+          <a className="
+          w-7 h-7
+          bg-orange-300 rounded-[10%]
+          cursor-pointer
+          " 
+          href="https://tailwindcss.com/"
+          target="_blank"
+          >
+            <img src={tailwindLogo} alt="Tailwind Logo"/>        
+          </a>
+
+          <p className=" 
+          hidden md:block
+          ">
+            <i>Chakra UI</i>
+          </p>
+
+          <a className="
+          w-7 h-7
+          bg-orange-300 rounded-[10%]
+          cursor-pointer
+          " 
+          href="https://www.chakra-ui.com//"
+          target="_blank"
+          >
+            <img src={chakraUiLogo} alt="Chakra UI Logo"/>        
+          </a>          
+
+        </div>
+
       </div>
 
     </header>
